@@ -16,6 +16,7 @@
     - role: base_packages
       vars:
         base_packages_extra:
+          - alacritty
           - ansible-lint
           - podman
           - podman-compose
