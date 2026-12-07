@@ -12,6 +12,7 @@
     - role: workstation_hardening
     - role: firefox
     - role: vscode
+    - role: github_cli
     - role: plymouth
     - role: base_packages
       vars:

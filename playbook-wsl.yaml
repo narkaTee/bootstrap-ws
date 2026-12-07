@@ -2,6 +2,7 @@
 - name: Setup with root
   hosts: local
   roles:
+    - role: github_cli
     - role: base_packages
       vars:
         base_packages_extra:

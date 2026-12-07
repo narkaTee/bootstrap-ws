@@ -1,0 +1,46 @@
+---
+- name: Ensure APT keyring directory exists
+  become: true
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  tags: github_cli
+
+- name: Download GitHub CLI repository keyring
+  become: true
+  ansible.builtin.get_url:
+    url: https://cli.github.com/packages/githubcli-archive-keyring.gpg
+    dest: /etc/apt/keyrings/githubcli-archive-keyring.gpg
+    owner: root
+    group: root
+    mode: '0644'
+    force: true
+  tags: github_cli
+
+- name: Get Debian package architecture
+  ansible.builtin.command: dpkg --print-architecture
+  register: github_cli_architecture
+  changed_when: false
+  check_mode: false
+  tags: github_cli
+
+- name: Configure GitHub CLI APT repository
+  become: true
+  ansible.builtin.apt_repository:
+    repo: >-
+      deb [arch={{ github_cli_architecture.stdout }} signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg]
+      https://cli.github.com/packages stable main
+    filename: github-cli
+    state: present
+    update_cache: true
+  tags: github_cli
+
+- name: Install GitHub CLI
+  become: true
+  ansible.builtin.apt:
+    name: gh
+    state: present
+  tags: github_cli
