@@ -1,0 +1,20 @@
+---
+- name: Verify existing SSH configuration
+  hosts: all
+  tasks:
+    - name: Read existing file
+      ansible.builtin.slurp:
+        src: "{{ ansible_env.HOME }}/.ssh/config.d/existing.conf"
+      register: existing
+
+    - name: List configuration directory
+      ansible.builtin.find:
+        paths: "{{ ansible_env.HOME }}/.ssh/config.d"
+        hidden: true
+      register: files
+
+    - name: Verify existing directory is unchanged
+      ansible.builtin.assert:
+        that:
+          - (existing.content | b64decode) == '# Existing configuration\n'
+          - files.matched == 1

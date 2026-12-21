@@ -14,21 +14,9 @@ vim inventory/group_vars/wsl.yaml
 
 ## SSH Config
 
-The role `ssh_user_config` sets up a `~/.ssh/config.d/` folder where configurations can be dropped
+The role `ssh_user_config` creates `~/.ssh/config` with an include for `~/.ssh/config.d/*.conf`. The `ssh_user_config_main` variable writes settings before the include.
 
-To put a `additional-config.conf` into that folder add a variable `ssh_user_config_additional` into `inventory/group_vars/laptop.yaml` or the wsl file.
-There is also a `ssh_user_config_main` to put additional lines into the `~/.ssh/config`, mainly as backward compatibility (it's late and I don't want to break the laptop setup 🤷).
-
-```
-ssh_additional_config:
-  - |
-    Host my-trusted-host
-        User user
-        ForwardAgent yes
-  - |
-    Host another-host
-        User anotheruser
-```
+Clone the private SSH configuration repository into `~/.ssh/config.d` manually after an authorized SSH agent is available. If that directory already exists, move or migrate it first. Follow the repository's setup instructions to configure updates. The role does not manage files in `config.d`.
 
 ### WSL 2
 

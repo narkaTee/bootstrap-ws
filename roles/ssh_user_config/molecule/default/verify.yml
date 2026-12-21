@@ -1,0 +1,27 @@
+---
+- name: Verify fresh SSH configuration
+  hosts: all
+  tasks:
+    - name: Inspect SSH directory and config
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - "{{ ansible_env.HOME }}/.ssh"
+        - "{{ ansible_env.HOME }}/.ssh/config"
+        - "{{ ansible_env.HOME }}/.ssh/config.d"
+      register: paths
+
+    - name: Read generated SSH config
+      ansible.builtin.slurp:
+        src: "{{ ansible_env.HOME }}/.ssh/config"
+      register: config
+
+    - name: Verify configuration and clone destination
+      ansible.builtin.assert:
+        that:
+          - paths.results[0].stat.isdir
+          - paths.results[0].stat.mode == '0700'
+          - paths.results[1].stat.mode == '0600'
+          - not paths.results[2].stat.exists
+          - "'IdentityAgent none' in (config.content | b64decode)"
+          - "'Include ~/.ssh/config.d/*.conf' in (config.content | b64decode)"

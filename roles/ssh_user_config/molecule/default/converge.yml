@@ -1,0 +1,12 @@
+---
+- name: Configure SSH
+  hosts: all
+  tasks:
+    - name: Apply SSH user configuration role
+      ansible.builtin.include_role:
+        name: ../../../ssh_user_config
+      vars:
+        ssh_user_config_main:
+          - |
+            Host *
+                IdentityAgent none

@@ -57,6 +57,7 @@
     - kde_settings
     - jetbrains_toolbox
     - role: ssh_user_config
+      tags: [ssh_user_config]
       vars:
         ssh_user_config_main:
           - |
