@@ -18,6 +18,8 @@
       vars:
         base_packages_extra:
           - alacritty
+          - kitty
+          - libnotify-bin
           - ansible-lint
           - podman
           - podman-compose
