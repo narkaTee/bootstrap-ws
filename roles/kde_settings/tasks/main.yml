@@ -95,6 +95,20 @@
     label: "{{ item.section }}/{{ item.option }}"
   notify: Remind user to re-login
 
+# Configure kglobalshortcutsrc (application shortcuts)
+- name: Configure global shortcut settings
+  community.general.ini_file:
+    path: "{{ ansible_user_dir }}/.config/kglobalshortcutsrc"
+    section: "{{ item.section }}"
+    option: "{{ item.option }}"
+    value: "{{ item.value }}"
+    ignore_spaces: true
+    mode: '0600'
+  loop: "{{ kde_settings_kglobalshortcutsrc_settings }}"
+  loop_control:
+    label: "{{ item.section }}/{{ item.option }}"
+  notify: Remind user to re-login
+
 # Configure ksmserverrc (session manager settings)
 - name: Configure session manager settings
   community.general.ini_file:

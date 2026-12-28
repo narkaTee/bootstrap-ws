@@ -140,10 +140,16 @@ kde_settings_plasma_appletsrc_settings:
     option: groupingStrategy
     value: 0
 
-  # Pinned launchers (file manager, firefox, alacritty)
+  # Pinned launchers (file manager, firefox, kitty)
   - section: Containments][2][Applets][5][Configuration][General
     option: launchers
-    value: "preferred://filemanager,applications:firefox.desktop,applications:Alacritty.desktop"
+    value: "preferred://filemanager,applications:firefox.desktop,applications:kitty.desktop"
+
+# kglobalshortcutsrc - Application shortcuts
+kde_settings_kglobalshortcutsrc_settings:
+  - section: services][kitty.desktop
+    option: _launch
+    value: Meta+Return
 
 # ksmserverrc - Session manager configuration
 kde_settings_ksmserverrc_settings:
